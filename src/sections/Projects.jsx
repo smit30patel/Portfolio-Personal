@@ -7,6 +7,7 @@ import './Projects.css';
 
 const DETAIL_ROWS = [
     ['built', 'Built'],
+    ['result', 'Result'],
     ['insight', 'Key insight'],
     ['decision', 'Key decision'],
     ['deployment', 'Deployment'],
@@ -45,12 +46,27 @@ function Chips({ items }) {
     );
 }
 
+function Gallery({ images }) {
+    if (!images?.length) return null;
+    return (
+        <div className="case__gallery">
+            {images.map(({ src, alt }) => (
+                <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="case__shot">
+                    <img src={src} alt={alt} width="1440" height="900" loading="lazy" />
+                </a>
+            ))}
+        </div>
+    );
+}
+
 function CaseStudy({ project, index }) {
     return (
         <article className="case" style={toneStyle(index)}>
+            <Gallery images={project.images} />
             <div className="case__aside">
                 <p className="case__context mono">{project.context}</p>
                 <h3 className="case__title">{project.title}</h3>
+                {project.tagline && <p className="case__tagline">{project.tagline}</p>}
                 <p className="case__problem">{project.problem}</p>
                 <Chips items={project.stack} />
                 <ProjectLinks project={project} />
