@@ -2,7 +2,8 @@
  * Content for the portfolio.
  * Keep this in sync with the resume PDF — recruiters compare the two.
  *
- * Featured project fields: problem → built → insight/decision → stack → links → deployment.
+ * Featured project fields: tagline → images → problem → built → result/insight/decision → stack → links → deployment.
+ * `images` is [{ src, alt }]; the first one is the large cover.
  * Leave a field out (or null) and its line is simply not rendered.
  */
 
@@ -90,6 +91,25 @@ export const projectFilters = ['All', 'Backend', 'AI & ML', 'Full Stack', 'Secur
 /* Featured projects render as case studies (problem → built → insight);
    the rest render as compact cards from `summary`. */
 export const projects = [
+  {
+    id: 'docextract',
+    featured: true,
+    categories: ['AI & ML', 'Backend', 'Full Stack'],
+    title: 'DocExtract',
+    tagline: 'Messy documents in, clean data out, with a human check only where it matters.',
+    context: 'Invoices · Receipts · Lab reports',
+    images: [
+      { src: '/projects/docextract/review.webp', alt: 'DocExtract review screen: a scanned invoice next to its extracted fields, each with a confidence score' },
+      { src: '/projects/docextract/evals.webp', alt: 'DocExtract accuracy page: 99.8% of fields correct across 90 documents' },
+      { src: '/projects/docextract/home.webp', alt: 'DocExtract home page with sample invoice, receipt, and lab report to try' },
+    ],
+    problem: 'Teams retype hundreds of PDFs and phone scans, and check everything because they can’t trust OCR.',
+    built: 'DocExtract reads each document, fills a strict schema and scores every field using source matching, business rules and model certainty. Low-confidence fields go to a reviewer, and approved data goes out by webhook.',
+    result: '99.8% of fields correct on 90 synthetic documents, at about $0.07 per 100. My first evaluation showed scans at only 81.7%, so I added the page image to the model’s input and brought them to 99.8%.',
+    stack: ['Claude Haiku', 'OCR', 'Next.js', 'Webhooks'],
+    live: 'https://docextract-one.vercel.app',
+    github: 'https://github.com/smit30patel/docextract',
+  },
   {
     id: 'loop_it',
     featured: true,
@@ -265,7 +285,7 @@ export const highlights = [
   { value: '4', label: 'Engineering roles' },
   { value: '1st', label: 'SunHacks 2025, of 137+' },
   { value: 'M.S.', label: 'Data Science, ASU' },
-  { value: '12', label: 'Projects' },
+  { value: '13', label: 'Projects' },
 ];
 
 export const about = {
